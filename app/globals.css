@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: #05070b;
+  --foreground: #f7fbff;
+}
+
+.light {
+  color-scheme: light;
+  --background: #f7fbff;
+  --foreground: #08111f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(239, 29, 47, 0.2), transparent 34rem),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.1), transparent 30rem),
+    var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(239, 29, 47, 0.45);
+  color: #fff;
+}
+
+@layer base {
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    @apply outline-none transition;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply w-full rounded-md border border-white/10 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-electric/70 focus:ring-2 focus:ring-electric/25 light:border-slate-200 light:bg-white light:text-slate-950 light:placeholder:text-slate-400;
+  }
+
+  label {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-white/60 light:text-slate-500;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply border border-white/10 bg-white/10 shadow-glass backdrop-blur-2xl light:border-slate-200/80 light:bg-white/75;
+  }
+
+  .section-padding {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.28em] text-electric;
+  }
+
+  .premium-heading {
+    @apply font-display text-3xl font-semibold tracking-normal text-white light:text-slate-950 sm:text-5xl;
+  }
+
+  .muted-copy {
+    @apply text-sm leading-7 text-white/70 light:text-slate-600 sm:text-base;
+  }
+
+  .premium-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-electric px-5 py-3 text-sm font-bold text-white shadow-glow hover:-translate-y-0.5 hover:bg-red-500;
+  }
+
+  .ghost-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 hover:border-electric/70 hover:bg-electric/10 light:border-slate-200 light:bg-white light:text-slate-900;
+  }
+}
+
+.hero-video-overlay {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(239, 29, 47, 0.22), transparent 24rem),
+    linear-gradient(90deg, rgba(5, 7, 11, 0.94), rgba(5, 7, 11, 0.62), rgba(5, 7, 11, 0.82)),
+    linear-gradient(180deg, rgba(5, 7, 11, 0.1), rgba(5, 7, 11, 1));
+}
+
+.masonry {
+  columns: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .masonry {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    columns: 3;
+  }
+}
+
+.masonry > * {
+  break-inside: avoid;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
